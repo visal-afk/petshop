@@ -1,4 +1,4 @@
-﻿public class Animal
+public class Animal
 {
     public Animal(string name, int age, string gender, int energylevel, float price, int mealQuantity)
     {
@@ -259,13 +259,21 @@ class Program
     static void Main(string[] args)
     {
         PetShop petShop = new PetShop();
-        petShop.AddDog(new Dog("Buddy", 3, " Male ", 80, 300.0f, 5));
+        Dog buddy = new Dog("Buddy", 3, "Male", 80, 300.0f, 5);
+        petShop.AddDog(buddy);    
+        buddy.Play(5);
+        buddy.Eat(2);
+        buddy.Bark();
+        Console.WriteLine($"Buddy enerji: {buddy.EnergyLevel}, Yemək miqdarı: {buddy.MealQuantity}, Qiymət: {buddy.Price}");
         petShop.ViewAllAnimals();
-        petShop.AddDog(new Dog(" Max", 2, " Male ", 70, 250.0f, 4));
+        Dog max = new Dog("Max", 2, "Male", 70, 250.0f, 4);
+        petShop.AddDog(max);
+        max.Sleep(3);
+        max.Play(2);
         petShop.ViewAllAnimals();
-        
 
-
+        Console.ReadLine();
     }
 }
+
 
